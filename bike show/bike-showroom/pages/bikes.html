@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Motorcycles | Royal Wheels</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/responsive.css"><link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <section class="page-hero" style="--hero:url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1600&q=85')"><div class="container"><p class="eyebrow">The Royal Collection</p><h1>Motorcycles</h1></div></section>
+  <main class="content-section"><div class="container">
+    <div class="filter-bar"><button class="filter-btn active" data-filter="All">All Bikes</button><button class="filter-btn" data-filter="Classic">Classic</button><button class="filter-btn" data-filter="Roadster">Roadster</button><button class="filter-btn" data-filter="Cruiser">Cruiser</button><button class="filter-btn" data-filter="Adventure">Adventure</button></div>
+    <div id="all-bikes" class="bike-grid"></div>
+  </div></main>
+  <div id="site-footer"></div>
+  <script src="../js/script.js"></script><script src="../js/bikes.js"></script>
+  <script>
+    const grid=document.querySelector("#all-bikes");
+    const card=b=>`<article class="bike-card" data-category="${b.category}"><a href="bike-details.html?id=${b.id}"><div class="bike-card-image" style="background-image:url('${b.image}')"></div><div class="bike-card-body"><h3>${b.name}</h3><div class="bike-meta"><span><strong>${b.cc}</strong><br>Engine</span><span><strong>${b.power}</strong><br>Power</span><span><strong>${b.price}</strong><br>From</span></div></div></a></article>`;
+    grid.innerHTML=window.bikes.map(card).join("");
+    document.querySelectorAll(".filter-btn").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));button.classList.add("active");const filter=button.dataset.filter;document.querySelectorAll(".bike-card").forEach(card=>card.classList.toggle("hidden",filter!=="All"&&card.dataset.category!==filter));}));
+  </script>
+</body>
+</html>

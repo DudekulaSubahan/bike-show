@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Bike Details | Royal Wheels</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/responsive.css"><link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="content-section"><div class="container detail-layout">
+    <div id="detail-image" class="detail-gallery"></div>
+    <div class="detail-copy">
+      <p class="eyebrow dark" id="detail-category"></p><h1 id="detail-name"></h1>
+      <p id="detail-desc" style="line-height:1.8;color:#666"></p>
+      <div class="detail-price" id="detail-price"></div>
+      <div class="spec-table"><div><span>Engine</span><strong id="detail-cc"></strong></div><div><span>Power</span><strong id="detail-power"></strong></div><div><span>Weight</span><strong>195 kg</strong></div><div><span>Fuel Tank</span><strong>13 litres</strong></div></div>
+      <a class="btn btn-primary" href="booking.html">Book a Test Ride</a>
+    </div>
+  </div></main>
+  <div id="site-footer"></div>
+  <script src="../js/script.js"></script><script src="../js/bikes.js"></script>
+  <script>
+    const id=new URLSearchParams(location.search).get("id");
+    const bike=window.bikes.find(b=>b.id===id)||window.bikes[0];
+    document.title=`${bike.name} | Royal Wheels`;
+    document.querySelector("#detail-image").style.backgroundImage=`url('${bike.image}')`;
+    ["category","name","desc","price","cc","power"].forEach(key=>document.querySelector("#detail-"+key).textContent=bike[key]);
+  </script>
+</body>
+</html>
